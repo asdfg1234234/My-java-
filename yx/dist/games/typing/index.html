@@ -1,0 +1,2225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>幻境启元 · 打字试炼</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --primary: #4f46e5;
+      --primary-dark: #4338ca;
+      --primary-soft: #eef2ff;
+      --green: #10b981;
+      --green-soft: #ecfdf5;
+      --red: #ef4444;
+      --red-soft: #fef2f2;
+      --amber: #f59e0b;
+      --shadow: 0 18px 44px rgba(31, 41, 55, 0.08);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(79, 70, 229, 0.10), transparent 34%),
+        radial-gradient(circle at 88% 8%, rgba(16, 185, 129, 0.09), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button { font: inherit; cursor: pointer; }
+
+    .app {
+      width: min(940px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 13px; }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), #7c3aed);
+      color: #fff;
+      font-size: 22px;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.28);
+    }
+
+    .logo.en { font-size: 15px; letter-spacing: 1px; }
+
+    .brand h1 { margin: 0; font-size: 22px; letter-spacing: .5px; }
+    .brand p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+
+    .ghost-btn, .icon-btn {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.8);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 13px;
+      transition: .18s ease;
+    }
+
+    .icon-btn { min-width: 88px; }
+
+    .ghost-btn:hover, .icon-btn:hover {
+      border-color: #c7d2fe;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid rgba(229, 231, 235, .9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 30px;
+    }
+
+    .hidden { display: none !important; }
+
+    .setup-head { text-align: center; margin-bottom: 26px; }
+    .setup-head h2 { margin: 0 0 8px; font-size: 27px; }
+    .setup-head p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+    .option-group { margin-bottom: 22px; }
+    .option-group > label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #374151;
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .chip {
+      flex: 1 1 150px;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 13px;
+      padding: 13px 12px;
+      color: #4b5563;
+      font-weight: 600;
+      transition: .18s ease;
+    }
+
+    .chip:hover { border-color: #c7d2fe; color: var(--primary-dark); }
+
+    .chip.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .best-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #f9fafb;
+      border: 1px dashed var(--line);
+      color: var(--muted);
+      font-size: 13px;
+      margin: 6px 0 22px;
+    }
+
+    .best-row strong { color: var(--primary-dark); font-size: 16px; }
+
+    .primary-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 20px;
+      background: linear-gradient(135deg, var(--primary), #6d28d9);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: 0 12px 26px rgba(79, 70, 229, .26);
+      transition: .18s ease;
+    }
+
+    .primary-btn:hover { transform: translateY(-1px); box-shadow: 0 16px 32px rgba(79, 70, 229, .32); }
+    .primary-btn:active { transform: translateY(0); }
+
+    .primary-btn span { font-weight: 400; opacity: .75; font-size: 13px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat {
+      background: #f9fafb;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 14px 15px;
+    }
+
+    .stat-label { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+    .stat-value { font-size: 23px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .stat-unit { font-size: 11px; font-weight: 500; color: var(--muted); margin-left: 3px; }
+
+    .live-level { margin-top: 8px; font-size: 11px; font-weight: 800; line-height: 1; }
+    .live-level.lv1 { color: #6b7280; }
+    .live-level.lv2 { color: var(--primary-dark); }
+    .live-level.lv3 { color: #047857; }
+    .live-level.lv4 { color: #b45309; }
+
+    .waiting-hint {
+      text-align: center;
+      color: #b45309;
+      background: #fffbeb;
+      border: 1px dashed #fcd34d;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .timer-bar {
+      height: 7px;
+      background: #eef0f4;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .timer-bar > div {
+      height: 100%;
+      width: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--primary), #818cf8);
+      transition: width .12s linear;
+    }
+
+    .prompt-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px 22px 22px;
+      background: linear-gradient(180deg, #fff, #fbfbff);
+      margin-bottom: 16px;
+    }
+
+    .prompt-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .prompt-meta button {
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 6px;
+      border-radius: 8px;
+    }
+
+    .prompt-meta button:hover { background: var(--primary-soft); }
+
+    .hanzi {
+      text-align: center;
+      font-size: clamp(32px, 6vw, 52px);
+      font-weight: 800;
+      letter-spacing: 6px;
+      line-height: 1.45;
+      min-height: 76px;
+      word-break: break-all;
+    }
+
+    .hanzi.en {
+      font-size: clamp(22px, 3.4vw, 34px);
+      letter-spacing: .5px;
+      line-height: 1.5;
+      word-break: normal;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+
+    .pinyin-hint {
+      text-align: center;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 14px;
+      letter-spacing: 1px;
+      margin-top: 8px;
+    }
+
+    .progress-line {
+      height: 4px;
+      background: #eef0f4;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 18px;
+    }
+
+    .progress-line > div {
+      height: 100%;
+      width: 0;
+      background: var(--green);
+      border-radius: inherit;
+      transition: width .12s ease;
+    }
+
+    .input-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 18px 14px;
+      background: #fff;
+    }
+
+    .input-card > label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+
+    .input-wrap { position: relative; }
+
+    .input-overlay, #typeInput {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 0 16px;
+      line-height: 62px;
+    }
+
+    .input-wrap.en .input-overlay, .input-wrap.en #typeInput {
+      font-size: 20px;
+      letter-spacing: 1px;
+    }
+
+    .input-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      white-space: pre;
+      overflow: hidden;
+      pointer-events: none;
+      color: var(--text);
+    }
+
+    .input-overlay .good { color: var(--green); }
+    .input-overlay .bad { color: var(--red); }
+    .input-overlay .idle { color: #cbd5e1; }
+
+    #typeInput {
+      width: 100%;
+      height: 62px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 13px;
+      background: transparent;
+      color: transparent;
+      caret-color: var(--primary);
+      outline: none;
+      transition: .16s ease;
+    }
+
+    #typeInput::placeholder { color: #9ca3af; font-weight: 500; letter-spacing: 0; font-size: 16px; }
+    #typeInput:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(79, 70, 229, .10); }
+    #typeInput:disabled { background: #f9fafb; }
+
+    .input-wrap.flash-good #typeInput { border-color: var(--green); box-shadow: 0 0 0 4px rgba(16, 185, 129, .12); }
+    .input-wrap.flash-bad #typeInput { border-color: var(--red); box-shadow: 0 0 0 4px rgba(239, 68, 68, .12); }
+
+    .input-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 10px;
+    }
+
+    .input-foot .ok { color: var(--green); }
+    .input-foot .err { color: var(--red); }
+
+    .game-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+
+    .result-head { text-align: center; margin-bottom: 22px; }
+    .result-head h2 { margin: 0 0 8px; font-size: 28px; }
+    .result-head p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .result-item {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      background: #f9fafb;
+    }
+
+    .result-item .k { color: var(--muted); font-size: 12px; margin-bottom: 7px; }
+    .result-item .v { font-size: 27px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .result-item .u { font-size: 12px; color: var(--muted); margin-left: 4px; font-weight: 500; }
+
+    .level-item {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .level-badge {
+      display: inline-block;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .level-badge.lv1 { background: #f3f4f6; color: #6b7280; }
+    .level-badge.lv2 { background: var(--primary-soft); color: var(--primary-dark); }
+    .level-badge.lv3 { background: var(--green-soft); color: #047857; }
+    .level-badge.lv4 { background: #fef3c7; color: #b45309; }
+
+    .level-range { color: var(--muted); font-size: 12px; }
+
+    .result-note {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .result-note strong { color: #7c2d12; }
+
+    .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    dialog {
+      border: none;
+      border-radius: 20px;
+      padding: 0;
+      width: min(520px, calc(100% - 32px));
+      box-shadow: 0 24px 70px rgba(0,0,0,.18);
+      color: var(--text);
+    }
+
+    dialog::backdrop { background: rgba(15, 23, 42, .45); backdrop-filter: blur(3px); }
+
+    .dialog-body { padding: 26px 28px; }
+    .dialog-body h3 { margin: 0 0 14px; font-size: 21px; }
+    .dialog-body ol { margin: 0; padding-left: 20px; color: #4b5563; line-height: 1.9; font-size: 14px; }
+    .dialog-body code { background: #f3f4f6; padding: 2px 6px; border-radius: 6px; font-family: Consolas, monospace; }
+    .dialog-close { width: 100%; margin-top: 20px; }
+
+    .level-table { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+    .level-table h4 { margin: 0 0 8px; font-size: 13px; color: #374151; }
+    .level-table table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .level-table td { padding: 6px 4px; border-bottom: 1px solid var(--line); color: #4b5563; }
+    .level-table td:last-child { text-align: right; color: var(--muted); white-space: nowrap; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translate(-50%, 20px);
+      background: #111827;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: .22s ease;
+      z-index: 20;
+    }
+
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 680px) {
+      .app { width: min(100% - 20px, 940px); padding-top: 18px; }
+      .panel { padding: 22px 18px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .result-grid { grid-template-columns: 1fr 1fr; }
+      .hanzi { letter-spacing: 3px; }
+      .hanzi.en { letter-spacing: 0; }
+      .input-overlay, #typeInput { font-size: 21px; letter-spacing: 1px; }
+      .input-wrap.en .input-overlay, .input-wrap.en #typeInput { font-size: 18px; }
+      .brand h1 { font-size: 19px; }
+      .brand p { font-size: 12px; }
+      .icon-btn { min-width: 78px; padding: 8px 10px; }
+      .level-table { grid-template-columns: 1fr; }
+    }
+
+    /* ===== 漫画画风 ===== */
+    :root {
+      --bg: #fff8e7;
+      --card: #fffdf7;
+      --text: #1b1b1b;
+      --muted: #5c5c5c;
+      --line: #1b1b1b;
+      --primary: #ff4d4f;
+      --primary-dark: #c92a2a;
+      --primary-soft: #fff0f0;
+      --green: #0aa06e;
+      --green-soft: #e8fff5;
+      --red: #e03131;
+      --red-soft: #fff0f0;
+      --amber: #f59f00;
+      --shadow: 6px 6px 0 #1b1b1b;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle, rgba(27,27,27,.07) 1.1px, transparent 1.2px),
+        radial-gradient(circle at 12% 12%, rgba(255,77,79,.13), transparent 34%),
+        radial-gradient(circle at 88% 8%, rgba(10,160,110,.11), transparent 30%);
+      background-size: 16px 16px, auto, auto;
+    }
+
+    .panel, .prompt-card, .input-card, .stat, .result-item,
+    .best-row, .result-note, .waiting-hint, .pinyin-hint {
+      border: 2px solid var(--line) !important;
+      box-shadow: 5px 5px 0 var(--line);
+      border-radius: 14px;
+    }
+
+    .panel { box-shadow: 8px 8px 0 var(--line); }
+
+    .prompt-card {
+      position: relative;
+      background: var(--card);
+    }
+
+    .prompt-card::after {
+      content: "";
+      position: absolute;
+      left: 38px;
+      bottom: -12px;
+      width: 18px;
+      height: 18px;
+      background: var(--card);
+      border-right: 2px solid var(--line);
+      border-bottom: 2px solid var(--line);
+      transform: rotate(45deg);
+    }
+
+    .logo {
+      background: #ffd43b;
+      color: var(--line);
+      border: 2px solid var(--line);
+      box-shadow: 4px 4px 0 var(--line);
+    }
+
+    .brand h1, .setup-head h2, .result-head h2, .dialog-body h3, .level-table h4 {
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 0 #ffd43b;
+    }
+
+    .ghost-btn, .icon-btn, .chip, #typeInput {
+      border: 2px solid var(--line) !important;
+      box-shadow: 3px 3px 0 var(--line);
+      font-weight: 700;
+    }
+
+    .chip.active {
+      background: #ffd43b;
+      color: var(--line);
+      box-shadow: 3px 3px 0 var(--line);
+    }
+
+    .ghost-btn:hover, .icon-btn:hover, .chip:hover {
+      border-color: var(--line);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--line);
+    }
+
+    .primary-btn {
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      background: var(--primary);
+      box-shadow: 4px 4px 0 var(--line);
+      color: #fff;
+      text-shadow: 1px 1px 0 rgba(0,0,0,.25);
+    }
+
+    .primary-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--line);
+    }
+
+    .primary-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--line);
+    }
+
+    #typeInput:focus {
+      border-color: var(--primary);
+      box-shadow: 3px 3px 0 var(--line), 0 0 0 4px rgba(255,77,79,.16);
+    }
+
+    .input-wrap.flash-good #typeInput { box-shadow: 3px 3px 0 var(--line), 0 0 0 4px rgba(10,160,110,.2); }
+    .input-wrap.flash-bad #typeInput { box-shadow: 3px 3px 0 var(--line), 0 0 0 4px rgba(224,49,49,.2); }
+
+    .timer-bar, .progress-line {
+      border: 2px solid var(--line);
+      background: #fff;
+      box-shadow: 2px 2px 0 var(--line);
+    }
+
+    .timer-bar > div {
+      background: repeating-linear-gradient(45deg, #ff4d4f 0 10px, #ff8787 10px 20px);
+    }
+
+    .progress-line > div {
+      background: repeating-linear-gradient(45deg, #0aa06e 0 8px, #51cf66 8px 16px);
+    }
+
+    .result-note {
+      background: #fff3bf;
+      color: var(--line);
+      box-shadow: 4px 4px 0 var(--line);
+    }
+
+    .result-note strong { color: #c92a2a; }
+
+    .waiting-hint {
+      background: #fff3bf;
+      color: #8a5a00;
+      border-style: dashed !important;
+    }
+
+    .level-badge { border: 2px solid var(--line); box-shadow: 3px 3px 0 var(--line); }
+    .live-level {
+      display: inline-block;
+      padding: 2px 9px;
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+    }
+
+    dialog {
+      border: 3px solid var(--line);
+      box-shadow: 9px 9px 0 var(--line);
+      border-radius: 16px;
+    }
+
+    .level-table td { border-bottom: 1px dashed var(--line); }
+
+    .toast {
+      background: var(--line);
+      border: 2px solid var(--line);
+      box-shadow: 3px 3px 0 var(--primary);
+      font-weight: 700;
+    }
+
+
+    /* ===== 幻境启元 · 英雄选择 ===== */
+    .hero-select { text-align: center; }
+    .hero-select h2 { margin: 0 0 6px; font-size: 27px; text-shadow: 2px 2px 0 #ffd43b; }
+    .hero-select > p { margin: 0 0 22px; color: var(--muted); font-size: 13px; }
+    .hero-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .hero-card {
+      position: relative; border: 2px solid var(--line); border-radius: 14px;
+      box-shadow: 4px 4px 0 var(--line); background: #fff; padding: 10px 8px 12px;
+      cursor: pointer; transition: .16s ease; text-align: center;
+    }
+    .hero-card:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--line); }
+    .hero-card img {
+      width: 100%; height: 150px; object-fit: cover; object-position: top center;
+      border: 2px solid var(--line); border-radius: 10px; display: block; background: #f0f0f0;
+    }
+    .hero-card .hero-name { display: block; margin-top: 8px; font-weight: 900; font-size: 16px; }
+    .hero-card .hero-role { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .hero-badge {
+      position: absolute; top: 14px; left: 14px; background: #ffd43b;
+      border: 2px solid var(--line); border-radius: 8px; padding: 2px 7px;
+      font-size: 11px; font-weight: 800;
+    }
+    .chosen-hero {
+      display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+      background: #fff3bf; border: 2px solid var(--line); border-radius: 12px;
+      margin-bottom: 18px; font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: .16s ease; text-align: left;
+    }
+    .chosen-hero:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--line); }
+    .chosen-hero .change-tip {
+      margin-left: auto; font-size: 11px; font-weight: 800;
+      border: 2px solid var(--line); border-radius: 999px; padding: 2px 9px; background: #fff;
+      white-space: nowrap;
+    }
+    .chosen-hero img {
+      width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--line);
+      object-fit: cover; object-position: top center;
+    }
+
+    /* ===== 英雄迷你桌宠 ===== */
+    .hero-pet {
+      position: fixed; right: 14px; top: 50%; transform: translateY(-50%);
+      width: 210px; z-index: 18; background: var(--card);
+      border: 2px solid var(--line); border-radius: 16px;
+      box-shadow: 6px 6px 0 var(--line); padding: 12px; text-align: center;
+    }
+    .pet-top { display: flex; align-items: center; gap: 9px; }
+    .pet-avatar {
+      width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--line);
+      object-fit: cover; object-position: top center; flex: none;
+    }
+    .pet-info { text-align: left; min-width: 0; }
+    .pet-name { font-weight: 900; font-size: 15px; white-space: nowrap; }
+    .pet-sub { font-size: 11px; color: var(--muted); }
+    .pet-bubble {
+      margin-top: 10px; background: #fff3bf; border: 2px solid var(--line);
+      border-radius: 10px; padding: 6px 8px; font-size: 12px; font-weight: 700;
+      min-height: 32px;
+    }
+    /* 打字时头像轻轻点头；敲完一句气泡弹一下 */
+    @media (prefers-reduced-motion: no-preference) {
+      .pet-avatar.typing { animation: petNod .58s ease-in-out infinite; }
+      .pet-bubble.cheer { animation: petPop .45s ease; }
+    }
+    @keyframes petNod {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-2px) rotate(-1.6deg); }
+    }
+    @keyframes petPop {
+      0% { transform: scale(1); }
+      42% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+    .pet-keys { display: flex; gap: 3px; justify-content: center; margin-top: 10px; height: 24px; overflow: hidden; }
+    .pet-key {
+      min-width: 16px; height: 22px; padding: 0 3px; border: 1.5px solid var(--line);
+      border-radius: 4px; background: #fff; font-family: Consolas, monospace;
+      font-size: 11px; font-weight: 800; display: grid; place-items: center;
+    }
+    .pet-key.now { background: #ffd43b; transform: translateY(-2px); }
+    .pet-bar {
+      height: 6px; border: 1.5px solid var(--line); border-radius: 999px;
+      margin-top: 9px; overflow: hidden; background: #fff;
+    }
+    .pet-bar > div {
+      height: 100%; width: 0;
+      background: repeating-linear-gradient(45deg, #ff4d4f 0 7px, #ff8787 7px 14px);
+      transition: width .12s linear;
+    }
+    .pet-foot { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+    /* ===== 英雄板块 · 窄屏适配 ===== */
+    /* 窗口宽度不够把桌宠放在面板右侧时（<1390），改为底部横条，避免压住题目卡 */
+    @media (max-width: 1390px) {
+      .hero-pet {
+        width: auto; left: 12px; right: 12px; top: auto; bottom: 12px;
+        transform: none; display: flex; align-items: center; gap: 12px;
+        padding: 9px 14px; text-align: left;
+      }
+      .pet-top { flex: none; }
+      .pet-avatar { width: 44px; height: 44px; }
+      .pet-name { font-size: 14px; }
+      .pet-bubble { margin-top: 0; flex: 1 1 auto; min-height: 0; }
+      .pet-keys { margin-top: 0; flex: none; }
+      .pet-bar { margin-top: 0; width: 84px; flex: none; }
+      .pet-foot { margin-top: 0; flex: none; gap: 10px; }
+      .app { padding-bottom: 96px; }
+    }
+    @media (max-width: 900px) {
+      .pet-info, .pet-keys, .pet-bar, .pet-foot { display: none; }
+    }
+    @media (max-width: 700px) {
+      .hero-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .hero-card img { height: 118px; }
+      .hero-card .hero-name { font-size: 14px; }
+      .chosen-hero .change-tip { display: none; }
+    }
+
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div id="brandLogo" class="logo">拼</div>
+        <div>
+          <h1>速打测速</h1>
+          <p id="brandSub">看汉字 · 敲拼音 · 测速度</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="backHallBtn" class="ghost-btn" type="button">返回大厅</button>
+        <button id="soundToggle" class="icon-btn" type="button">音效：开</button>
+        <button id="helpBtn" class="ghost-btn" type="button">玩法</button>
+      </div>
+    </header>
+
+    <section id="heroPanel" class="panel hero-select hidden">
+      <h2>选择你的英雄</h2>
+      <p>英雄会变成迷你桌宠，在旁边陪你一起敲键盘。</p>
+      <div class="hero-grid" id="heroGrid"></div>
+    </section>
+
+    <section id="setupPanel" class="panel setup">
+      <div class="setup-head">
+        <h2 id="setupTitle">准备好测速了吗？</h2>
+        <p id="setupDesc">根据汉字输入拼音，不需要声调；遇到 ü，输入 v 即可。敲下第一个按键后才开始计时。</p>
+      </div>
+
+      <div class="chosen-hero" id="chosenHero" role="button" tabindex="0" title="点击更换英雄">
+        <img src="../../heroes/fenyan.png" alt="" />
+        <span id="chosenHeroText">已选择：焚炎 · 燃烬之刃</span>
+        <span class="change-tip">更换英雄</span>
+      </div>
+
+      <div class="option-group">
+        <label>打字模式</label>
+        <div class="chips" id="modeChips">
+          <button class="chip active" type="button" data-mode="zh">中文 · 拼音</button>
+          <button class="chip" type="button" data-mode="en">English · 英文</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <label>测试时长</label>
+        <div class="chips" id="durationChips">
+          <button class="chip active" type="button" data-duration="30">30 秒</button>
+          <button class="chip" type="button" data-duration="60">60 秒</button>
+          <button class="chip" type="button" data-duration="180">3 分钟</button>
+          <button class="chip" type="button" data-duration="300">5 分钟</button>
+          <button class="chip" type="button" data-duration="0">无限练习</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <label>难度</label>
+        <div class="chips" id="difficultyChips">
+          <button class="chip active" type="button" data-difficulty="easy">入门 · 常用词</button>
+          <button class="chip" type="button" data-difficulty="medium">进阶 · 成语</button>
+          <button class="chip" type="button" data-difficulty="hard">挑战 · 句子</button>
+        </div>
+      </div>
+
+      <div class="best-row">
+        <span>当前设置最佳成绩</span>
+        <strong id="bestLabel">暂无记录</strong>
+      </div>
+
+      <button id="startBtn" class="primary-btn" type="button">开始测试 <span>（回车）</span></button>
+    </section>
+
+    <section id="gamePanel" class="panel game hidden">
+      <div class="stats">
+        <div class="stat">
+          <div id="timeLabel" class="stat-label">剩余时间</div>
+          <div class="stat-value"><span id="timeValue">30.0</span><span class="stat-unit">时间</span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">打字速度</div>
+          <div class="stat-value"><span id="speedValue">0</span><span class="stat-unit" id="liveSpeedUnit">字母/分</span></div>
+          <div id="liveLevel" class="live-level lv1">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">准确率</div>
+          <div class="stat-value"><span id="accuracyValue">100</span><span class="stat-unit">%</span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">当前连击</div>
+          <div class="stat-value"><span id="comboValue">0</span><span class="stat-unit" id="liveComboUnit">字</span></div>
+        </div>
+      </div>
+
+      <div id="waitingHint" class="waiting-hint">提示：敲下第一个按键后才开始计时，可以先看清题目</div>
+      <div class="timer-bar"><div id="timerFill"></div></div>
+
+      <div class="prompt-card">
+        <div class="prompt-meta">
+          <span id="modeLabel">入门 · 常用词</span>
+          <button id="hintBtn" type="button">显示拼音</button>
+        </div>
+        <div id="hanzi" class="hanzi">你好</div>
+        <div id="pinyinHint" class="pinyin-hint hidden"></div>
+        <div class="progress-line"><div id="phraseFill"></div></div>
+      </div>
+
+      <div class="input-card">
+        <label for="typeInput" id="inputLabel">在这里输入拼音</label>
+        <div id="inputWrap" class="input-wrap">
+          <div id="inputOverlay" class="input-overlay" aria-hidden="true"></div>
+          <input id="typeInput" type="text" placeholder="例如 nihao，输入 v 代表 ü" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+        </div>
+        <div class="input-foot">
+          <span id="liveMessage">绿色表示正确，红色表示需要退格修改。</span>
+          <span><span class="ok">正确</span> · <span class="err">错误</span></span>
+        </div>
+      </div>
+
+      <aside id="heroPet" class="hero-pet hidden">
+        <div class="pet-top">
+          <img id="petAvatar" class="pet-avatar" src="../../heroes/fenyan.png" alt="英雄桌宠" />
+          <div class="pet-info">
+            <div class="pet-name" id="petName">焚炎</div>
+            <div class="pet-sub" id="petSub">战士 · 火</div>
+          </div>
+        </div>
+        <div class="pet-bubble" id="petBubble">我也会打字哦！</div>
+        <div class="pet-keys" id="petKeys"></div>
+        <div class="pet-bar"><div id="petBarFill"></div></div>
+        <div class="pet-foot"><span id="petStatus">待命中</span><span id="petCombo">连击 0</span></div>
+      </aside>
+
+      <div class="game-actions">
+        <button id="skipBtn" class="ghost-btn" type="button">换一题</button>
+        <button id="quitBtn" class="ghost-btn" type="button">结束</button>
+      </div>
+    </section>
+
+    <section id="resultPanel" class="panel result hidden">
+      <div class="result-head">
+        <h2 id="resultTitle">测试完成</h2>
+        <p id="resultSummary">30 秒 · 入门 · 常用词</p>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-item">
+          <div class="k" id="speedKey">拼音速度</div>
+          <div class="v"><span id="finalSpeed">0</span><span class="u" id="speedUnit">字母/分钟</span></div>
+        </div>
+        <div class="result-item">
+          <div class="k" id="hanziKey">汉字速度（等效）</div>
+          <div class="v"><span id="finalHanzi">0</span><span class="u" id="hanziUnit">字/分钟</span></div>
+        </div>
+        <div class="result-item">
+          <div class="k">准确率</div>
+          <div class="v"><span id="finalAccuracy">100</span><span class="u">%</span></div>
+        </div>
+        <div class="result-item">
+          <div class="k">完成词句 / 最高连击</div>
+          <div class="v"><span id="finalDetail">0 / 0</span></div>
+        </div>
+        <div class="result-item">
+          <div class="k">桌宠英雄 / 完成词句</div>
+          <div class="v" style="font-size:19px"><span id="finalPet">—</span></div>
+        </div>
+        <div class="result-item level-item">
+          <div>
+            <div class="k">本次水平评级</div>
+            <span id="levelBadge" class="level-badge lv1">—</span>
+          </div>
+          <span id="levelRange" class="level-range">—</span>
+        </div>
+      </div>
+
+      <div class="result-note" id="resultNote">
+        速度按“正确输入的拼音字母数 ÷ 用时 × 60”计算；汉字速度为按完成进度折算的等效值。
+      </div>
+
+      <div class="result-actions">
+        <button id="againBtn" class="primary-btn" type="button">再来一次</button>
+        <button id="backBtn" class="ghost-btn" type="button">换个设置</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="helpDialog">
+    <div class="dialog-body">
+      <h3>玩法说明</h3>
+      <ol>
+        <li>「中文 · 拼音」：看汉字打拼音，不需要声调，<code>ü</code> 用 <code>v</code> 代替，比如“女”输入 <code>nv</code>。</li>
+        <li>「English · 英文」：照着屏幕上的英文输入，<code>空格也要敲出来</code>；提示按钮可查看中文意思。</li>
+        <li><strong>计时从你敲下第一个按键后才开始</strong>，开始前可以慢慢看题，不会白白浪费时间。</li>
+        <li>可选 30 秒、60 秒、3 分钟、5 分钟倒计时，或不限时的无限练习。</li>
+        <li>全部输入正确会自动进入下一题，绿色正确、红色需要退格修改；准确率按每次按键是否命中计算。</li>
+        <li>中文速度按“正确字母数 ÷ 用时 × 60”；英文同时显示字符/分钟与 WPM（每 5 个字符折算 1 词）。</li>
+        <li>每次敲击都是机械键盘的「咔哒」声，错键会变成闷响。</li>
+        <li>开局要先选一位英雄：选中的英雄会变成迷你桌宠陪在旁边，和你一起敲同一个题库，还会跟着你的速度调整节奏。</li>
+      </ol>
+
+      <div class="level-table">
+        <div>
+          <h4>中文字符 / 分钟</h4>
+          <table>
+            <tr><td>很少打字</td><td>40～80</td></tr>
+            <tr><td>日常办公</td><td>80～140</td></tr>
+            <tr><td>熟练经常打字</td><td>140～200</td></tr>
+            <tr><td>高手</td><td>＞200</td></tr>
+          </table>
+        </div>
+        <div>
+          <h4>英文 CPM</h4>
+          <table>
+            <tr><td>新手</td><td>80～150</td></tr>
+            <tr><td>普通熟练</td><td>150～250</td></tr>
+            <tr><td>很好</td><td>250～350</td></tr>
+            <tr><td>专业</td><td>350+</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <button id="dialogCloseBtn" class="primary-btn dialog-close" type="button">知道了</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const HEROES = [
+      { id: "h_fenyan", name: "焚炎", title: "燃烬之刃", role: "战士", element: "火", emoji: "🔥", rarity: "SSR", img: "../../heroes/fenyan.png", base: 230 },
+      { id: "h_lanyin", name: "澜音", title: "沧澜歌者", role: "法师", element: "水", emoji: "🌊", rarity: "SSR", img: "../../heroes/lanyin.png", base: 270 },
+      { id: "h_xinglan", name: "星岚", title: "追风之矢", role: "射手", element: "风", emoji: "🏹", rarity: "SR", img: "../../heroes/xinglan.png", base: 200 },
+      { id: "h_yeshou", name: "夜狩", title: "暗影行者", role: "刺客", element: "暗", emoji: "🗡️", rarity: "SSR", img: "../../heroes/yeshou.png", base: 185 },
+      { id: "h_cangwu", name: "苍梧", title: "磐岳之盾", role: "坦克", element: "岩", emoji: "🛡️", rarity: "SR", img: "../../heroes/cangwu.png", base: 300 },
+      { id: "h_shuangling", name: "霜泠", title: "霜雪祭司", role: "辅助", element: "冰", emoji: "❄️", rarity: "SR", img: "../../heroes/shuangling.png", base: 260 }
+    ];
+
+    const PET_LINES = ["我也会打字哦！", "跟上你的节奏～", "看我的！", "嗒嗒嗒～", "我敲完啦！", "一起加油！"];
+
+    const pet = {
+      hero: null, running: false, target: "", typed: "",
+      combo: 0, phrases: 0, timer: null, lastKey: "", cheerTimer: null
+    };
+
+    const bank = {
+      zh: {
+        easy: [
+          { h: "你好", py: ["ni", "hao"] },
+          { h: "谢谢", py: ["xie", "xie"] },
+          { h: "再见", py: ["zai", "jian"] },
+          { h: "早上", py: ["zao", "shang"] },
+          { h: "晚上", py: ["wan", "shang"] },
+          { h: "朋友", py: ["peng", "you"] },
+          { h: "老师", py: ["lao", "shi"] },
+          { h: "学生", py: ["xue", "sheng"] },
+          { h: "电脑", py: ["dian", "nao"] },
+          { h: "手机", py: ["shou", "ji"] },
+          { h: "天气", py: ["tian", "qi"] },
+          { h: "时间", py: ["shi", "jian"] },
+          { h: "今天", py: ["jin", "tian"] },
+          { h: "明天", py: ["ming", "tian"] },
+          { h: "昨天", py: ["zuo", "tian"] },
+          { h: "吃饭", py: ["chi", "fan"] },
+          { h: "喝水", py: ["he", "shui"] },
+          { h: "睡觉", py: ["shui", "jiao"] },
+          { h: "学习", py: ["xue", "xi"] },
+          { h: "工作", py: ["gong", "zuo"] },
+          { h: "快乐", py: ["kuai", "le"] },
+          { h: "幸福", py: ["xing", "fu"] },
+          { h: "喜欢", py: ["xi", "huan"] },
+          { h: "重要", py: ["zhong", "yao"] },
+          { h: "开始", py: ["kai", "shi"] },
+          { h: "结束", py: ["jie", "shu"] },
+          { h: "北京", py: ["bei", "jing"] },
+          { h: "上海", py: ["shang", "hai"] },
+          { h: "广州", py: ["guang", "zhou"] },
+          { h: "深圳", py: ["shen", "zhen"] },
+          { h: "中国", py: ["zhong", "guo"] },
+          { h: "我们", py: ["wo", "men"] },
+          { h: "你们", py: ["ni", "men"] },
+          { h: "他们", py: ["ta", "men"] },
+          { h: "自己", py: ["zi", "ji"] },
+          { h: "大家", py: ["da", "jia"] },
+          { h: "家人", py: ["jia", "ren"] },
+          { h: "妈妈", py: ["ma", "ma"] },
+          { h: "爸爸", py: ["ba", "ba"] },
+          { h: "孩子", py: ["hai", "zi"] },
+          { h: "城市", py: ["cheng", "shi"] },
+          { h: "汽车", py: ["qi", "che"] },
+          { h: "火车", py: ["huo", "che"] },
+          { h: "飞机", py: ["fei", "ji"] },
+          { h: "地铁", py: ["di", "tie"] },
+          { h: "邮件", py: ["you", "jian"] },
+          { h: "网站", py: ["wang", "zhan"] },
+          { h: "键盘", py: ["jian", "pan"] },
+          { h: "鼠标", py: ["shu", "biao"] },
+          { h: "屏幕", py: ["ping", "mu"] },
+          { h: "文件", py: ["wen", "jian"] },
+          { h: "系统", py: ["xi", "tong"] },
+          { h: "程序", py: ["cheng", "xu"] },
+          { h: "数据", py: ["shu", "ju"] },
+          { h: "密码", py: ["mi", "ma"] },
+          { h: "安全", py: ["an", "quan"] },
+          { h: "问题", py: ["wen", "ti"] },
+          { h: "答案", py: ["da", "an"] },
+          { h: "方法", py: ["fang", "fa"] },
+          { h: "结果", py: ["jie", "guo"] },
+          { h: "原因", py: ["yuan", "yin"] },
+          { h: "生活", py: ["sheng", "huo"] },
+          { h: "世界", py: ["shi", "jie"] },
+          { h: "历史", py: ["li", "shi"] },
+          { h: "文化", py: ["wen", "hua"] },
+          { h: "音乐", py: ["yin", "yue"] },
+          { h: "电影", py: ["dian", "ying"] },
+          { h: "游戏", py: ["you", "xi"] },
+          { h: "运动", py: ["yun", "dong"] },
+          { h: "旅游", py: ["lv", "you"] },
+          { h: "绿色", py: ["lv", "se"] },
+          { h: "女儿", py: ["nv", "er"] },
+          { h: "女孩", py: ["nv", "hai"] }
+        ],
+        medium: [
+          { h: "天天向上", py: ["tian", "tian", "xiang", "shang"] },
+          { h: "好好学习", py: ["hao", "hao", "xue", "xi"] },
+          { h: "一目了然", py: ["yi", "mu", "biao", "ran"] },
+          { h: "心想事成", py: ["xin", "xiang", "shi", "cheng"] },
+          { h: "万事如意", py: ["wan", "shi", "ru", "yi"] },
+          { h: "一帆风顺", py: ["yi", "fan", "feng", "shun"] },
+          { h: "春暖花开", py: ["chun", "nuan", "hua", "kai"] },
+          { h: "秋高气爽", py: ["qiu", "gao", "qi", "shuang"] },
+          { h: "守株待兔", py: ["shou", "zhu", "dai", "tu"] },
+          { h: "亡羊补牢", py: ["wang", "yang", "bu", "lao"] },
+          { h: "对牛弹琴", py: ["dui", "niu", "tan", "qin"] },
+          { h: "掩耳盗铃", py: ["yan", "er", "dao", "ling"] },
+          { h: "刻舟求剑", py: ["ke", "zhou", "qiu", "jian"] },
+          { h: "杯弓蛇影", py: ["bei", "gong", "she", "ying"] },
+          { h: "望梅止渴", py: ["wang", "mei", "zhi", "ke"] },
+          { h: "三顾茅庐", py: ["san", "gu", "mao", "lu"] },
+          { h: "卧薪尝胆", py: ["wo", "xin", "chang", "dan"] },
+          { h: "破釜沉舟", py: ["po", "fu", "chen", "zhou"] },
+          { h: "四面楚歌", py: ["si", "mian", "chu", "ge"] },
+          { h: "指鹿为马", py: ["zhi", "lu", "wei", "ma"] },
+          { h: "完璧归赵", py: ["wan", "bi", "gui", "zhao"] },
+          { h: "负荆请罪", py: ["fu", "jing", "qing", "zui"] },
+          { h: "纸上谈兵", py: ["zhi", "shang", "tan", "bing"] },
+          { h: "草木皆兵", py: ["cao", "mu", "jie", "bing"] },
+          { h: "风声鹤唳", py: ["feng", "sheng", "he", "li"] },
+          { h: "胸有成竹", py: ["xiong", "you", "cheng", "zhu"] },
+          { h: "妙手回春", py: ["miao", "shou", "hui", "chun"] },
+          { h: "起死回生", py: ["qi", "si", "hui", "sheng"] },
+          { h: "雪中送炭", py: ["xue", "zhong", "song", "tan"] },
+          { h: "锦上添花", py: ["jin", "shang", "tian", "hua"] },
+          { h: "雨后春笋", py: ["yu", "hou", "chun", "sun"] },
+          { h: "海阔天空", py: ["hai", "kuo", "tian", "kong"] },
+          { h: "山清水秀", py: ["shan", "qing", "shui", "xiu"] },
+          { h: "鸟语花香", py: ["niao", "yu", "hua", "xiang"] },
+          { h: "柳暗花明", py: ["liu", "an", "hua", "ming"] },
+          { h: "五光十色", py: ["wu", "guang", "shi", "se"] },
+          { h: "七上八下", py: ["qi", "shang", "ba", "xia"] },
+          { h: "九牛一毛", py: ["jiu", "niu", "yi", "mao"] },
+          { h: "十全十美", py: ["shi", "quan", "shi", "mei"] },
+          { h: "一心一意", py: ["yi", "xin", "yi", "yi"] },
+          { h: "三心二意", py: ["san", "xin", "er", "yi"] },
+          { h: "四面八方", py: ["si", "mian", "ba", "fang"] },
+          { h: "百发百中", py: ["bai", "fa", "bai", "zhong"] },
+          { h: "自言自语", py: ["zi", "yan", "zi", "yu"] },
+          { h: "无忧无虑", py: ["wu", "you", "wu", "lv"] },
+          { h: "无影无踪", py: ["wu", "ying", "wu", "zong"] },
+          { h: "有始有终", py: ["you", "shi", "you", "zhong"] },
+          { h: "再接再厉", py: ["zai", "jie", "zai", "li"] },
+          { h: "不甘示弱", py: ["bu", "gan", "shi", "ruo"] },
+          { h: "不约而同", py: ["bu", "yue", "er", "tong"] },
+          { h: "不可思议", py: ["bu", "ke", "si", "yi"] }
+        ],
+        hard: [
+          { h: "中国的首都是北京", py: ["zhong", "guo", "de", "shou", "du", "shi", "bei", "jing"] },
+          { h: "太阳从东方升起", py: ["tai", "yang", "cong", "dong", "fang", "sheng", "qi"] },
+          { h: "春天来了花儿开了", py: ["chun", "tian", "lai", "le", "hua", "er", "kai", "le"] },
+          { h: "我喜欢在周末看书", py: ["wo", "xi", "huan", "zai", "zhou", "mo", "kan", "shu"] },
+          { h: "今天的天气真好", py: ["jin", "tian", "de", "tian", "qi", "zhen", "hao"] },
+          { h: "我们一起去看电影", py: ["wo", "men", "yi", "qi", "qu", "kan", "dian", "ying"] },
+          { h: "学习让我变得更聪明", py: ["xue", "xi", "rang", "wo", "bian", "de", "geng", "cong", "ming"] },
+          { h: "坚持每天练习打字", py: ["jian", "chi", "mei", "tian", "lian", "xi", "da", "zi"] },
+          { h: "键盘上的字母排成三行", py: ["jian", "pan", "shang", "de", "zi", "mu", "pai", "cheng", "san", "hang"] },
+          { h: "雨后的空气特别清新", py: ["yu", "hou", "de", "kong", "qi", "te", "bie", "qing", "xin"] },
+          { h: "小狗在花园里追蝴蝶", py: ["xiao", "gou", "zai", "hua", "yuan", "li", "zhui", "hu", "die"] },
+          { h: "老师耐心地回答了问题", py: ["lao", "shi", "nai", "xin", "de", "hui", "da", "le", "wen", "ti"] },
+          { h: "妹妹一边唱歌一边跳舞", py: ["mei", "mei", "yi", "bian", "chang", "ge", "yi", "bian", "tiao", "wu"] },
+          { h: "他把钥匙放在桌子上了", py: ["ta", "ba", "yao", "shi", "fang", "zai", "zhuo", "zi", "shang", "le"] },
+          { h: "晚上我们一起看星星", py: ["wan", "shang", "wo", "men", "yi", "qi", "kan", "xing", "xing"] },
+          { h: "这座城市有很多高楼", py: ["zhe", "zuo", "cheng", "shi", "you", "hen", "duo", "gao", "lou"] },
+          { h: "地铁比公交车更快一些", py: ["di", "tie", "bi", "gong", "jiao", "che", "geng", "kuai", "yi", "xie"] },
+          { h: "我最喜欢的运动是游泳", py: ["wo", "zui", "xi", "huan", "de", "yun", "dong", "shi", "you", "yong"] },
+          { h: "请先把门关上再离开", py: ["qing", "xian", "ba", "men", "guan", "shang", "zai", "li", "kai"] },
+          { h: "读书可以让人变得更快乐", py: ["du", "shu", "ke", "yi", "rang", "ren", "bian", "de", "geng", "kuai", "le"] },
+          { h: "风从窗外吹进来", py: ["feng", "cong", "chuang", "wai", "chui", "jin", "lai"] },
+          { h: "小猫趴在沙发上睡觉", py: ["xiao", "mao", "pa", "zai", "sha", "fa", "shang", "shui", "jiao"] },
+          { h: "他每天早晨都去跑步", py: ["ta", "mei", "tian", "zao", "chen", "dou", "qu", "pao", "bu"] },
+          { h: "这家店的牛肉面很好吃", py: ["zhe", "jia", "dian", "de", "niu", "rou", "mian", "hen", "hao", "chi"] },
+          { h: "明天早上八点见", py: ["ming", "tian", "zao", "shang", "ba", "dian", "jian"] },
+          { h: "别忘了带上雨伞", py: ["bie", "wang", "le", "dai", "shang", "yu", "san"] },
+          { h: "一年之计在于春", py: ["yi", "nian", "zhi", "ji", "zai", "yu", "chun"] },
+          { h: "良好的习惯从今天开始", py: ["liang", "hao", "de", "xi", "guan", "cong", "jin", "tian", "kai", "shi"] },
+          { h: "用拼音打字其实并不难", py: ["yong", "pin", "yin", "da", "zi", "qi", "shi", "bing", "bu", "nan"] }
+        ]
+      },
+      en: {
+        easy: [
+          { h: "hello", cn: "你好" },
+          { h: "world", cn: "世界" },
+          { h: "friend", cn: "朋友" },
+          { h: "family", cn: "家庭" },
+          { h: "school", cn: "学校" },
+          { h: "teacher", cn: "老师" },
+          { h: "student", cn: "学生" },
+          { h: "computer", cn: "电脑" },
+          { h: "keyboard", cn: "键盘" },
+          { h: "mouse", cn: "鼠标" },
+          { h: "screen", cn: "屏幕" },
+          { h: "phone", cn: "手机" },
+          { h: "water", cn: "水" },
+          { h: "music", cn: "音乐" },
+          { h: "movie", cn: "电影" },
+          { h: "game", cn: "游戏" },
+          { h: "book", cn: "书" },
+          { h: "desk", cn: "书桌" },
+          { h: "chair", cn: "椅子" },
+          { h: "apple", cn: "苹果" },
+          { h: "banana", cn: "香蕉" },
+          { h: "orange", cn: "橙子" },
+          { h: "cat", cn: "猫" },
+          { h: "dog", cn: "狗" },
+          { h: "bird", cn: "鸟" },
+          { h: "fish", cn: "鱼" },
+          { h: "sun", cn: "太阳" },
+          { h: "moon", cn: "月亮" },
+          { h: "star", cn: "星星" },
+          { h: "sky", cn: "天空" },
+          { h: "cloud", cn: "云" },
+          { h: "rain", cn: "雨" },
+          { h: "wind", cn: "风" },
+          { h: "snow", cn: "雪" },
+          { h: "spring", cn: "春天" },
+          { h: "summer", cn: "夏天" },
+          { h: "autumn", cn: "秋天" },
+          { h: "winter", cn: "冬天" },
+          { h: "morning", cn: "早晨" },
+          { h: "evening", cn: "傍晚" },
+          { h: "night", cn: "夜晚" },
+          { h: "today", cn: "今天" },
+          { h: "tomorrow", cn: "明天" },
+          { h: "yesterday", cn: "昨天" },
+          { h: "happy", cn: "快乐的" },
+          { h: "bright", cn: "明亮的" },
+          { h: "fast", cn: "快的" },
+          { h: "slow", cn: "慢的" },
+          { h: "strong", cn: "强壮的" },
+          { h: "quiet", cn: "安静的" },
+          { h: "thank", cn: "感谢" },
+          { h: "welcome", cn: "欢迎" },
+          { h: "please", cn: "请" },
+          { h: "sorry", cn: "抱歉" },
+          { h: "name", cn: "名字" },
+          { h: "time", cn: "时间" },
+          { h: "work", cn: "工作" },
+          { h: "play", cn: "玩" },
+          { h: "read", cn: "阅读" },
+          { h: "write", cn: "写" },
+          { h: "learn", cn: "学习" },
+          { h: "city", cn: "城市" },
+          { h: "home", cn: "家" },
+          { h: "road", cn: "道路" },
+          { h: "train", cn: "火车" },
+          { h: "plane", cn: "飞机" },
+          { h: "bike", cn: "自行车" }
+        ],
+        medium: [
+          { h: "good morning", cn: "早上好" },
+          { h: "thank you", cn: "谢谢你" },
+          { h: "see you later", cn: "回头见" },
+          { h: "take care", cn: "保重" },
+          { h: "well done", cn: "做得好" },
+          { h: "nice to meet you", cn: "很高兴认识你" },
+          { h: "have a nice day", cn: "祝你有美好的一天" },
+          { h: "no problem", cn: "没问题" },
+          { h: "of course", cn: "当然" },
+          { h: "in the morning", cn: "在早上" },
+          { h: "at home", cn: "在家" },
+          { h: "at school", cn: "在学校" },
+          { h: "go to work", cn: "去上班" },
+          { h: "play basketball", cn: "打篮球" },
+          { h: "read a book", cn: "读一本书" },
+          { h: "watch a movie", cn: "看电影" },
+          { h: "listen to music", cn: "听音乐" },
+          { h: "drink some water", cn: "喝点水" },
+          { h: "open the door", cn: "开门" },
+          { h: "close the window", cn: "关窗" },
+          { h: "turn on the light", cn: "开灯" },
+          { h: "sit down", cn: "坐下" },
+          { h: "stand up", cn: "站起来" },
+          { h: "come here", cn: "过来" },
+          { h: "wait a moment", cn: "稍等一下" },
+          { h: "hurry up", cn: "快点" },
+          { h: "be careful", cn: "小心" },
+          { h: "good luck", cn: "祝你好运" },
+          { h: "happy birthday", cn: "生日快乐" },
+          { h: "best wishes", cn: "最美好的祝愿" },
+          { h: "keep going", cn: "继续加油" },
+          { h: "never give up", cn: "永不放弃" },
+          { h: "practice makes perfect", cn: "熟能生巧" },
+          { h: "where are you", cn: "你在哪里" },
+          { h: "what is this", cn: "这是什么" },
+          { h: "how are you", cn: "你好吗" },
+          { h: "i am fine", cn: "我很好" },
+          { h: "my name is", cn: "我的名字是" },
+          { h: "this is my", cn: "这是我的" },
+          { h: "i like it", cn: "我喜欢它" },
+          { h: "lets begin", cn: "我们开始吧" },
+          { h: "very good", cn: "非常好" }
+        ],
+        hard: [
+          { h: "the sun rises in the east", cn: "太阳从东方升起" },
+          { h: "practice makes perfect every day", cn: "每天练习成就完美" },
+          { h: "i love reading books in my free time", cn: "我喜欢在空闲时间读书" },
+          { h: "she goes to school by bus every morning", cn: "她每天早上坐公交上学" },
+          { h: "we had a great time at the party last night", cn: "昨晚我们在聚会上玩得很开心" },
+          { h: "the weather is nice today so lets go outside", cn: "今天天气很好我们出去吧" },
+          { h: "learning english takes time but it is worth it", cn: "学英语需要时间但值得" },
+          { h: "my favorite food is noodles with vegetables", cn: "我最喜欢的食物是蔬菜面条" },
+          { h: "he plays basketball with his friends after school", cn: "他放学后和朋友打篮球" },
+          { h: "please turn off the lights before you leave the room", cn: "离开房间前请关灯" },
+          { h: "the train to beijing leaves at eight in the morning", cn: "去北京的火车早上八点出发" },
+          { h: "i think this book is more interesting than that one", cn: "我认为这本书比那本有趣" },
+          { h: "if it rains tomorrow we will stay at home", cn: "如果明天下雨我们就待在家里" },
+          { h: "she has been learning piano for three years", cn: "她学钢琴已经三年了" },
+          { h: "there are many people in the park on sunday", cn: "周日公园里有很多人" },
+          { h: "do you want to go to the movies with me tonight", cn: "今晚想和我去看电影吗" },
+          { h: "the teacher asked us to finish our homework on time", cn: "老师要求我们按时完成作业" },
+          { h: "i get up early every day and go for a run", cn: "我每天早起去跑步" },
+          { h: "this is the best answer i have ever heard", cn: "这是我听过最好的答案" },
+          { h: "we should protect the environment and save water", cn: "我们应该保护环境节约用水" },
+          { h: "my brother works in a big company in shanghai", cn: "我哥哥在上海一家大公司工作" },
+          { h: "the children are playing happily in the garden", cn: "孩子们在花园里开心地玩" },
+          { h: "after dinner i usually watch tv with my family", cn: "晚饭后我通常和家人看电视" },
+          { h: "remember to bring your umbrella because it may rain", cn: "记得带伞因为可能下雨" },
+          { h: "reading helps us learn new words and understand the world", cn: "阅读帮我们学新词并了解世界" },
+          { h: "the computer in my room is faster than the old one", cn: "我房间的电脑比那台旧得快" },
+          { h: "can you tell me the way to the nearest subway station", cn: "你能告诉我去最近地铁站的路吗" },
+          { h: "i hope everyone can have a wonderful weekend", cn: "希望大家都有个愉快的周末" },
+          { h: "typing fast and accurately is an important skill today", cn: "快速准确打字是当今重要技能" },
+          { h: "when i am tired i like to listen to soft music", cn: "累的时候我喜欢听轻音乐" }
+        ]
+      }
+    };
+
+    function normalize(str, mode) {
+      const s = String(str).toLowerCase();
+      if (mode === "en") {
+        return s.replace(/[^a-z ]/g, "").replace(/\s+/g, " ");
+      }
+      return s.replace(/ü/g, "v").replace(/[^a-z]/g, "");
+    }
+
+    const LEVELS = {
+      zh: [
+        { max: 80, name: "很少打字", range: "40～80 字符 / 分钟", cls: "lv1" },
+        { max: 140, name: "日常办公", range: "80～140 字符 / 分钟", cls: "lv2" },
+        { max: 200, name: "熟练经常打字", range: "140～200 字符 / 分钟", cls: "lv3" },
+        { max: Infinity, name: "高手", range: "＞200 字符 / 分钟", cls: "lv4" }
+      ],
+      en: [
+        { max: 150, name: "新手", range: "80～150 CPM", cls: "lv1" },
+        { max: 250, name: "普通熟练", range: "150～250 CPM", cls: "lv2" },
+        { max: 350, name: "很好", range: "250～350 CPM", cls: "lv3" },
+        { max: Infinity, name: "专业", range: "350+ CPM", cls: "lv4" }
+      ]
+    };
+
+    function speedLevel(value, mode) {
+      const list = LEVELS[mode] || LEVELS.zh;
+      const v = Number(value) || 0;
+      return list.find(level => v < level.max) || list[list.length - 1];
+    }
+
+    const pools = {};
+    Object.keys(bank).forEach(mode => {
+      pools[mode] = {};
+      Object.keys(bank[mode]).forEach(diff => {
+        pools[mode][diff] = bank[mode][diff].map(item => ({
+          h: item.h,
+          py: item.py,
+          cn: item.cn,
+          flat: mode === "en" ? normalize(item.h, "en") : normalize(item.py.join(""), "zh")
+        }));
+      });
+    });
+
+    const dom = {
+      setupPanel: document.getElementById("setupPanel"),
+      gamePanel: document.getElementById("gamePanel"),
+      resultPanel: document.getElementById("resultPanel"),
+      brandLogo: document.getElementById("brandLogo"),
+      brandSub: document.getElementById("brandSub"),
+      setupTitle: document.getElementById("setupTitle"),
+      setupDesc: document.getElementById("setupDesc"),
+      modeChips: document.getElementById("modeChips"),
+      durationChips: document.getElementById("durationChips"),
+      difficultyChips: document.getElementById("difficultyChips"),
+      bestLabel: document.getElementById("bestLabel"),
+      startBtn: document.getElementById("startBtn"),
+      soundToggle: document.getElementById("soundToggle"),
+      helpBtn: document.getElementById("helpBtn"),
+      helpDialog: document.getElementById("helpDialog"),
+      dialogCloseBtn: document.getElementById("dialogCloseBtn"),
+      timeLabel: document.getElementById("timeLabel"),
+      timeValue: document.getElementById("timeValue"),
+      speedValue: document.getElementById("speedValue"),
+      liveSpeedUnit: document.getElementById("liveSpeedUnit"),
+      liveLevel: document.getElementById("liveLevel"),
+      accuracyValue: document.getElementById("accuracyValue"),
+      comboValue: document.getElementById("comboValue"),
+      liveComboUnit: document.getElementById("liveComboUnit"),
+      timerFill: document.getElementById("timerFill"),
+      waitingHint: document.getElementById("waitingHint"),
+      modeLabel: document.getElementById("modeLabel"),
+      hintBtn: document.getElementById("hintBtn"),
+      hanzi: document.getElementById("hanzi"),
+      pinyinHint: document.getElementById("pinyinHint"),
+      phraseFill: document.getElementById("phraseFill"),
+      inputLabel: document.getElementById("inputLabel"),
+      inputWrap: document.getElementById("inputWrap"),
+      inputOverlay: document.getElementById("inputOverlay"),
+      typeInput: document.getElementById("typeInput"),
+      liveMessage: document.getElementById("liveMessage"),
+      skipBtn: document.getElementById("skipBtn"),
+      quitBtn: document.getElementById("quitBtn"),
+      resultTitle: document.getElementById("resultTitle"),
+      resultSummary: document.getElementById("resultSummary"),
+      speedKey: document.getElementById("speedKey"),
+      speedUnit: document.getElementById("speedUnit"),
+      hanziKey: document.getElementById("hanziKey"),
+      hanziUnit: document.getElementById("hanziUnit"),
+      finalSpeed: document.getElementById("finalSpeed"),
+      finalHanzi: document.getElementById("finalHanzi"),
+      finalAccuracy: document.getElementById("finalAccuracy"),
+      finalDetail: document.getElementById("finalDetail"),
+      levelBadge: document.getElementById("levelBadge"),
+      levelRange: document.getElementById("levelRange"),
+      resultNote: document.getElementById("resultNote"),
+      againBtn: document.getElementById("againBtn"),
+      backBtn: document.getElementById("backBtn"),
+      toast: document.getElementById("toast"),
+      heroPanel: document.getElementById("heroPanel"),
+      heroGrid: document.getElementById("heroGrid"),
+      chosenHeroText: document.getElementById("chosenHeroText"),
+      chosenHero: document.getElementById("chosenHero"),
+      backHallBtn: document.getElementById("backHallBtn"),
+      heroPet: document.getElementById("heroPet"),
+      petAvatar: document.getElementById("petAvatar"),
+      petName: document.getElementById("petName"),
+      petSub: document.getElementById("petSub"),
+      petBubble: document.getElementById("petBubble"),
+      petKeys: document.getElementById("petKeys"),
+      petBarFill: document.getElementById("petBarFill"),
+      petStatus: document.getElementById("petStatus"),
+      petCombo: document.getElementById("petCombo"),
+      finalPet: document.getElementById("finalPet")
+    };
+
+    const settings = { mode: "zh", duration: 30, difficulty: "easy" };
+    let soundOn = true;
+    let audioCtx = null;
+    let toastTimer = null;
+    let flashTimer = null;
+
+    const state = {
+      running: false,
+      transitioning: false,
+      mode: "zh",
+      duration: 30,
+      difficulty: "easy",
+      deck: [],
+      index: 0,
+      current: null,
+      currentNorm: "",
+      lastFlat: "",
+      timerStarted: false,
+      startAt: 0,
+      endAt: 0,
+      elapsed: 0,
+      timerId: null,
+      transitionTimer: null,
+      totalTyped: 0,
+      correctTyped: 0,
+      combo: 0,
+      maxCombo: 0,
+      completedPhrases: 0,
+      completedHanzi: 0,
+      hintVisible: false
+    };
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function showPanel(name) {
+      dom.heroPanel.classList.toggle("hidden", name !== "hero");
+      dom.setupPanel.classList.toggle("hidden", name !== "setup");
+      dom.gamePanel.classList.toggle("hidden", name !== "game");
+      dom.resultPanel.classList.toggle("hidden", name !== "result");
+    }
+
+    function toast(msg) {
+      dom.toast.textContent = msg;
+      dom.toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => dom.toast.classList.remove("show"), 1800);
+    }
+
+    function getAudio() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    let noiseBuffer = null;
+    let clickVariant = 0;
+
+    function getNoiseBuffer(ctx) {
+      if (noiseBuffer) return noiseBuffer;
+      const len = Math.floor(ctx.sampleRate * 0.06);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      noiseBuffer = buf;
+      return buf;
+    }
+
+    // 机械键盘「咔哒」：极短噪声瞬态 + 快速衰减的轴体音，两档音色交替
+    function mechClick(kind) {
+      if (!soundOn) return;
+      const ctx = getAudio();
+      if (!ctx) return;
+      const t = ctx.currentTime;
+      const isError = kind === "error";
+
+      if (isError) {
+        clickVariant = 0;
+      }
+      const high = isError ? 900 : (clickVariant === 0 ? 2500 : 1950);
+      if (!isError) clickVariant = 1 - clickVariant;
+
+      const src = ctx.createBufferSource();
+      src.buffer = getNoiseBuffer(ctx);
+      const band = ctx.createBiquadFilter();
+      band.type = "bandpass";
+      band.frequency.value = high;
+      band.Q.value = 1.1;
+      const nGain = ctx.createGain();
+      nGain.gain.setValueAtTime(0.0001, t);
+      nGain.gain.exponentialRampToValueAtTime(isError ? 0.09 : 0.13, t + 0.001);
+      nGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.026);
+      src.connect(band);
+      band.connect(nGain);
+      nGain.connect(ctx.destination);
+      src.start(t);
+      src.stop(t + 0.06);
+
+      const osc = ctx.createOscillator();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(high * 0.72, t);
+      osc.frequency.exponentialRampToValueAtTime(high * 0.42, t + 0.032);
+      const oGain = ctx.createGain();
+      oGain.gain.setValueAtTime(0.0001, t);
+      oGain.gain.exponentialRampToValueAtTime(isError ? 0.045 : 0.06, t + 0.002);
+      oGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.042);
+      osc.connect(oGain);
+      oGain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.06);
+    }
+
+    function doubleClick() {
+      mechClick();
+      setTimeout(() => mechClick(), 60);
+    }
+
+    function flash(kind) {
+      dom.inputWrap.classList.remove("flash-good", "flash-bad");
+      void dom.inputWrap.offsetWidth;
+      dom.inputWrap.classList.add(kind === "good" ? "flash-good" : "flash-bad");
+      clearTimeout(flashTimer);
+      flashTimer = setTimeout(() => dom.inputWrap.classList.remove("flash-good", "flash-bad"), 180);
+    }
+
+    function bestKey(duration, difficulty, mode) {
+      return "typingBest_" + mode + "_" + duration + "_" + difficulty;
+    }
+
+    function parseBest(raw) {
+      if (!raw) return null;
+      try {
+        const data = JSON.parse(raw);
+        if (typeof data === "number" && Number.isFinite(data)) {
+          return { lpm: data, elapsed: 0, hpm: 0, accuracy: 0 };
+        }
+        if (data && Number.isFinite(data.lpm)) {
+          return {
+            lpm: data.lpm,
+            elapsed: Number(data.elapsed) || 0,
+            hpm: Number(data.hpm) || 0,
+            accuracy: Number(data.accuracy) || 0
+          };
+        }
+      } catch (err) {
+        const value = Number(raw);
+        if (Number.isFinite(value)) {
+          return { lpm: value, elapsed: 0, hpm: 0, accuracy: 0 };
+        }
+      }
+      return null;
+    }
+
+    function getBest(duration = settings.duration, difficulty = settings.difficulty, mode = settings.mode) {
+      let raw = localStorage.getItem(bestKey(duration, difficulty, mode));
+      if (!raw && mode === "zh") {
+        raw = localStorage.getItem("pinyinTypingBest_" + duration + "_" + difficulty);
+      }
+      return parseBest(raw) || { lpm: 0, elapsed: 0, hpm: 0, accuracy: 0 };
+    }
+
+    function updateBestLabel() {
+      const best = getBest();
+      if (best.lpm <= 0) {
+        dom.bestLabel.textContent = "暂无记录";
+        return;
+      }
+      const timeText = best.elapsed > 0 ? formatTime(best.elapsed) + " · " : "";
+      const unit = settings.mode === "en" ? " 字符/分钟" : " 字母/分钟";
+      dom.bestLabel.textContent = timeText + best.lpm + unit;
+    }
+
+    function difficultyName(key, mode) {
+      mode = mode || settings.mode;
+      if (mode === "en") {
+        return key === "easy" ? "入门 · 常用词" : key === "medium" ? "进阶 · 短语" : "挑战 · 句子";
+      }
+      return key === "easy" ? "入门 · 常用词" : key === "medium" ? "进阶 · 成语" : "挑战 · 句子";
+    }
+
+    function durationName(value) {
+      if (value === 0) return "无限练习";
+      if (value > 60 && value % 60 === 0) return (value / 60) + " 分钟";
+      return value + " 秒";
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Number(sec) || 0);
+      if (s < 60) return s.toFixed(1);
+      const m = Math.floor(s / 60);
+      const rest = Math.floor(s % 60);
+      return m + ":" + String(rest).padStart(2, "0");
+    }
+
+    function hintButtonText(visible) {
+      const en = state.mode === "en";
+      if (visible) return en ? "隐藏提示" : "隐藏拼音";
+      return en ? "显示提示" : "显示拼音";
+    }
+
+    function noteBase() {
+      return state.mode === "en"
+        ? '速度按“正确输入的字符数 ÷ 用时 × 60”计算；WPM 按每 5 个字符折算 1 个词。'
+        : '速度按“正确输入的拼音字母数 ÷ 用时 × 60”计算；汉字速度为按完成进度折算的等效值。';
+    }
+
+    function applyMode() {
+      const en = settings.mode === "en";
+      dom.brandLogo.textContent = en ? "EN" : "拼";
+      dom.brandLogo.classList.toggle("en", en);
+      dom.brandSub.textContent = en ? "看英文 · 敲键盘 · 测速度" : "看汉字 · 敲拼音 · 测速度";
+      dom.setupTitle.textContent = en ? "Ready to type?" : "准备好测速了吗？";
+      dom.setupDesc.textContent = en
+        ? "照着屏幕上的英文输入即可，空格也要敲出来。敲下第一个按键后才开始计时。"
+        : "根据汉字输入拼音，不需要声调；遇到 ü，输入 v 即可。敲下第一个按键后才开始计时。";
+      dom.inputLabel.textContent = en ? "在这里输入英文" : "在这里输入拼音";
+      dom.typeInput.placeholder = en ? "例如 hello world（含空格）" : "例如 nihao，输入 v 代表 ü";
+
+      const labels = en
+        ? ["入门 · 常用词", "进阶 · 短语", "挑战 · 句子"]
+        : ["入门 · 常用词", "进阶 · 成语", "挑战 · 句子"];
+      const chips = dom.difficultyChips.querySelectorAll(".chip");
+      chips.forEach((chip, i) => { chip.textContent = labels[i]; });
+    }
+
+    function applyResultLabels() {
+      const en = state.mode === "en";
+      dom.speedKey.textContent = en ? "字符速度" : "拼音速度";
+      dom.speedUnit.textContent = en ? "字符/分钟" : "字母/分钟";
+      dom.hanziKey.textContent = en ? "英文词速（WPM）" : "汉字速度（等效）";
+      dom.hanziUnit.textContent = en ? "词/分钟" : "字/分钟";
+      dom.liveSpeedUnit.textContent = en ? "字符/分" : "字母/分";
+      dom.liveComboUnit.textContent = en ? "字母" : "字";
+    }
+
+    function renderHeroGrid() {
+      dom.heroGrid.innerHTML = "";
+      HEROES.forEach(hero => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "hero-card";
+        const badge = document.createElement("span");
+        badge.className = "hero-badge";
+        badge.textContent = hero.emoji + " " + hero.rarity;
+        const img = document.createElement("img");
+        img.src = hero.img;
+        img.alt = hero.name;
+        const name = document.createElement("span");
+        name.className = "hero-name";
+        name.textContent = hero.name + " · " + hero.title;
+        const role = document.createElement("span");
+        role.className = "hero-role";
+        role.textContent = hero.role + " · " + hero.element;
+        card.appendChild(badge);
+        card.appendChild(img);
+        card.appendChild(name);
+        card.appendChild(role);
+        card.addEventListener("click", () => chooseHero(hero));
+        dom.heroGrid.appendChild(card);
+      });
+    }
+
+    function chooseHero(hero) {
+      pet.hero = hero;
+      dom.chosenHeroText.textContent = "已选择：" + hero.name + " · " + hero.title + "（" + hero.role + "）";
+      dom.chosenHeroText.previousElementSibling.src = hero.img;
+      dom.petAvatar.src = hero.img;
+      dom.petName.textContent = hero.name;
+      dom.petSub.textContent = hero.role + " · " + hero.element;
+      showPanel("setup");
+      updateBestLabel();
+    }
+
+    function petSay(text) {
+      dom.petBubble.textContent = text;
+    }
+
+    function renderPet() {
+      dom.petKeys.textContent = "";
+      const shown = pet.typed.slice(-6);
+      for (const ch of shown) {
+        const span = document.createElement("span");
+        span.className = "pet-key";
+        span.textContent = ch === " " ? "\u00a0" : ch;
+        dom.petKeys.appendChild(span);
+      }
+      const next = pet.target[pet.typed.length];
+      if (next) {
+        const span = document.createElement("span");
+        span.className = "pet-key now";
+        span.textContent = next === " " ? "\u00a0" : next;
+        dom.petKeys.appendChild(span);
+      }
+      const ratio = pet.target.length ? pet.typed.length / pet.target.length : 0;
+      dom.petBarFill.style.width = (ratio * 100).toFixed(1) + "%";
+      dom.petCombo.textContent = "连击 " + pet.combo;
+      dom.petStatus.textContent = pet.running ? "正在敲键盘" : "待命中";
+    }
+
+    function petNextPhrase() {
+      const pool = pools[state.mode] && pools[state.mode][state.difficulty];
+      if (!pool || !pool.length) return;
+      const item = pool[Math.floor(Math.random() * pool.length)];
+      pet.target = item.flat;
+      pet.typed = "";
+      renderPet();
+    }
+
+    function petComboCheer() {
+      if (pet.running) petSay("好快！我跟上了！");
+    }
+
+    function petSpeedFactor() {
+      if (!state.timerStarted) return 1;
+      const lpm = currentStats().lpm;
+      if (lpm <= 0) return 1;
+      return Math.max(0.55, Math.min(1.5, 170 / Math.max(60, lpm)));
+    }
+
+    function petCheer() {
+      dom.petBubble.classList.remove("cheer");
+      void dom.petBubble.offsetWidth;
+      dom.petBubble.classList.add("cheer");
+      clearTimeout(pet.cheerTimer);
+      pet.cheerTimer = setTimeout(() => dom.petBubble.classList.remove("cheer"), 460);
+    }
+
+    function petType() {
+      if (!pet.running || !pet.target) return;
+      if (pet.typed.length >= pet.target.length) {
+        pet.phrases++;
+        pet.combo += pet.target.length;
+        petSay(PET_LINES[Math.floor(Math.random() * PET_LINES.length)]);
+        renderPet();
+        petCheer();
+        clearTimeout(pet.timer);
+        pet.timer = setTimeout(() => { petNextPhrase(); petType(); }, 520);
+        return;
+      }
+      if (Math.random() < 0.08) {
+        clearTimeout(pet.timer);
+        pet.timer = setTimeout(petType, 220);
+        return;
+      }
+      pet.lastKey = pet.target[pet.typed.length];
+      pet.typed += pet.lastKey;
+      renderPet();
+      const base = pet.hero ? pet.hero.base : 240;
+      const delay = Math.max(110, base * petSpeedFactor() + Math.random() * 90);
+      clearTimeout(pet.timer);
+      pet.timer = setTimeout(petType, delay);
+    }
+
+    function startPet() {
+      if (!pet.hero) return;
+      pet.running = true;
+      pet.combo = 0;
+      pet.phrases = 0;
+      dom.heroPet.classList.remove("hidden");
+      dom.petAvatar.classList.add("typing");
+      petSay("我也要一起敲！");
+      petNextPhrase();
+      clearTimeout(pet.timer);
+      pet.timer = setTimeout(petType, 420);
+    }
+
+    function stopPet() {
+      pet.running = false;
+      clearTimeout(pet.timer);
+      clearTimeout(pet.cheerTimer);
+      dom.petAvatar.classList.remove("typing");
+      dom.petBubble.classList.remove("cheer");
+      dom.petStatus.textContent = "已结束";
+      dom.finalPet.textContent = (pet.hero ? pet.hero.name : "—") + " / " + pet.phrases;
+    }
+
+    function buildDeck() {
+      state.deck = shuffle(pools[state.mode][state.difficulty]);
+      state.index = 0;
+      state.lastFlat = "";
+    }
+
+    function nextPhrase() {
+      if (!state.deck.length) return;
+      let item = state.deck[state.index % state.deck.length];
+      state.index++;
+      if (item.flat === state.lastFlat && state.deck.length > 1) {
+        const swapIndex = state.index % state.deck.length;
+        const other = state.deck[swapIndex];
+        state.deck[swapIndex] = item;
+        state.deck[(state.index - 1) % state.deck.length] = other;
+        item = other;
+      }
+      state.current = item;
+      state.lastFlat = item.flat;
+      state.currentNorm = "";
+      dom.hanzi.textContent = item.h;
+      dom.hanzi.classList.toggle("en", state.mode === "en");
+      dom.inputWrap.classList.toggle("en", state.mode === "en");
+      dom.pinyinHint.textContent = state.mode === "en" ? (item.cn || "") : (item.py ? item.py.join(" ") : "");
+      dom.pinyinHint.classList.toggle("hidden", !state.hintVisible);
+      dom.hintBtn.textContent = hintButtonText(state.hintVisible);
+      dom.phraseFill.style.width = "0%";
+      dom.liveMessage.textContent = state.timerStarted
+        ? "绿色表示正确，红色表示需要退格修改。"
+        : "敲下第一个按键后开始计时，绿色正确、红色需退格。";
+      renderOverlay();
+    }
+
+    function renderOverlay() {
+      const target = state.current ? state.current.flat : "";
+      const typed = state.currentNorm;
+      dom.inputOverlay.textContent = "";
+      if (!typed.length) return;
+      const frag = document.createDocumentFragment();
+      const max = Math.max(target.length, typed.length);
+      for (let i = 0; i < max; i++) {
+        const span = document.createElement("span");
+        if (i < typed.length) {
+          if (i < target.length && typed[i] === target[i]) {
+            span.className = "good";
+            span.textContent = typed[i] === " " ? "\u00a0" : typed[i];
+          } else {
+            span.className = "bad";
+            span.textContent = typed[i] === " " ? "\u00a0" : typed[i];
+          }
+        } else {
+          span.className = "idle";
+          span.textContent = "·";
+        }
+        frag.appendChild(span);
+      }
+      dom.inputOverlay.appendChild(frag);
+      dom.inputOverlay.scrollLeft = dom.typeInput.scrollLeft;
+      const ratio = target.length ? Math.min(typed.length, target.length) / target.length : 0;
+      dom.phraseFill.style.width = (ratio * 100).toFixed(1) + "%";
+    }
+
+    function currentStats() {
+      const elapsed = state.timerStarted ? Math.max(0.5, (performance.now() - state.startAt) / 1000) : 0;
+      const target = state.current ? state.current.flat : "";
+      const typed = state.currentNorm;
+      const ratio = target.length ? Math.min(typed.length, target.length) / target.length : 0;
+      const lpm = elapsed > 0 ? Math.round(state.correctTyped / elapsed * 60) : 0;
+      let hpm = 0;
+      if (state.mode === "en") {
+        hpm = Math.round(lpm / 5);
+      } else if (elapsed > 0) {
+        const hanziEquivalent = state.completedHanzi + (state.current ? state.current.h.length * ratio : 0);
+        hpm = Math.round(hanziEquivalent / elapsed * 60);
+      }
+      return {
+        elapsed,
+        lpm,
+        hpm,
+        accuracy: state.totalTyped ? Math.round(state.correctTyped / state.totalTyped * 100) : 100
+      };
+    }
+
+    function updateStats() {
+      if (!state.running && dom.gamePanel.classList.contains("hidden")) return;
+      const stats = currentStats();
+      dom.speedValue.textContent = stats.lpm;
+      dom.accuracyValue.textContent = stats.accuracy;
+      dom.comboValue.textContent = state.combo;
+
+      if (state.timerStarted) {
+        const level = speedLevel(stats.lpm, state.mode);
+        dom.liveLevel.textContent = level.name;
+        dom.liveLevel.className = "live-level " + level.cls;
+      } else {
+        dom.liveLevel.textContent = "—";
+        dom.liveLevel.className = "live-level lv1";
+      }
+
+      if (state.duration > 0) {
+        const remaining = state.timerStarted ? Math.max(0, state.endAt - performance.now()) / 1000 : state.duration;
+        dom.timeLabel.textContent = state.timerStarted ? "剩余时间" : "准备中";
+        dom.timeValue.textContent = formatTime(remaining);
+        dom.timerFill.style.width = (remaining / state.duration * 100).toFixed(2) + "%";
+      } else {
+        dom.timeLabel.textContent = "练习用时";
+        dom.timeValue.textContent = formatTime(stats.elapsed);
+        dom.timerFill.style.width = ((stats.elapsed % 30) / 30 * 100).toFixed(2) + "%";
+      }
+      return stats;
+    }
+
+    function tick() {
+      if (!state.running) return;
+      if (state.timerStarted && state.duration > 0 && performance.now() >= state.endAt) {
+        endGame(true);
+        return;
+      }
+      updateStats();
+    }
+
+    function startTimer() {
+      if (state.timerStarted) return;
+      state.timerStarted = true;
+      state.startAt = performance.now();
+      state.endAt = state.duration > 0 ? state.startAt + state.duration * 1000 : 0;
+      dom.waitingHint.classList.add("hidden");
+      dom.liveMessage.textContent = "绿色表示正确，红色表示需要退格修改。";
+      doubleClick();
+    }
+
+    function startGame() {
+      getAudio();
+      clearInterval(state.timerId);
+      clearTimeout(state.transitionTimer);
+
+      state.running = true;
+      state.transitioning = false;
+      state.mode = settings.mode;
+      state.duration = settings.duration;
+      state.difficulty = settings.difficulty;
+      state.timerStarted = false;
+      state.startAt = 0;
+      state.endAt = 0;
+      state.elapsed = 0;
+      state.totalTyped = 0;
+      state.correctTyped = 0;
+      state.combo = 0;
+      state.maxCombo = 0;
+      state.completedPhrases = 0;
+      state.completedHanzi = 0;
+
+      dom.modeLabel.textContent = durationName(state.duration) + " · " + difficultyName(state.difficulty, state.mode);
+      dom.typeInput.disabled = false;
+      dom.typeInput.value = "";
+      dom.typeInput.placeholder = state.mode === "en" ? "例如 hello world（含空格）" : "例如 nihao，输入 v 代表 ü";
+      state.currentNorm = "";
+      dom.inputOverlay.textContent = "";
+      dom.waitingHint.classList.remove("hidden");
+      dom.liveLevel.textContent = "—";
+      dom.liveLevel.className = "live-level lv1";
+      dom.levelBadge.textContent = "—";
+      dom.levelBadge.className = "level-badge lv1";
+      dom.levelRange.textContent = "—";
+      dom.resultNote.innerHTML = noteBase();
+      applyResultLabels();
+
+      buildDeck();
+      nextPhrase();
+      showPanel("game");
+      updateStats();
+      startPet();
+      state.timerId = setInterval(tick, 100);
+      dom.typeInput.focus();
+    }
+
+    function completePhrase() {
+      state.transitioning = true;
+      state.completedPhrases++;
+      state.completedHanzi += state.current.h.length;
+      dom.typeInput.disabled = true;
+      dom.liveMessage.textContent = "输入正确，下一题马上开始！";
+      flash("good");
+      doubleClick();
+      if (pet.running && Math.random() < 0.5) {
+        petSay(state.completedPhrases % 5 === 0 ? "这题我也敲完了！" : "漂亮，继续！");
+      }
+      clearTimeout(state.transitionTimer);
+      state.transitionTimer = setTimeout(() => {
+        if (!state.running) return;
+        dom.typeInput.value = "";
+        state.currentNorm = "";
+        state.transitioning = false;
+        nextPhrase();
+        dom.typeInput.disabled = false;
+        dom.typeInput.focus();
+      }, 340);
+    }
+
+    function handleInput() {
+      if (!state.running || state.transitioning || !state.current) return;
+      const nextNorm = normalize(dom.typeInput.value, state.mode);
+      if (nextNorm === state.currentNorm) return;
+      if (!state.timerStarted && nextNorm.length > 0) startTimer();
+
+      const target = state.current.flat;
+      let hasError = false;
+
+      if (nextNorm.length > state.currentNorm.length) {
+        const added = nextNorm.slice(state.currentNorm.length);
+        for (let i = 0; i < added.length; i++) {
+          const pos = state.currentNorm.length + i;
+          state.totalTyped++;
+          if (pos < target.length && added[i] === target[pos]) {
+            state.correctTyped++;
+            state.combo++;
+            if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+          } else {
+            state.combo = 0;
+            hasError = true;
+          }
+        }
+        if (hasError) {
+          flash("bad");
+          mechClick("error");
+          if (Math.random() < 0.35) petSay("别急，慢慢来～");
+          dom.liveMessage.textContent = "有字符打错了，退格改一下。";
+        } else {
+          flash("good");
+          mechClick();
+          if (state.combo === 10 || state.combo === 25 || state.combo === 50 || state.combo === 100) petComboCheer();
+          dom.liveMessage.textContent = "节奏不错，继续保持！";
+        }
+      }
+
+      state.currentNorm = nextNorm;
+      renderOverlay();
+      updateStats();
+
+      if (nextNorm === target) {
+        completePhrase();
+      } else if (nextNorm.length > target.length) {
+        dom.liveMessage.textContent = "已经超出长度，退格修改一下。";
+      }
+    }
+
+    function endGame(completedByTimer) {
+      if (!state.running) return;
+      state.running = false;
+      clearInterval(state.timerId);
+      clearTimeout(state.transitionTimer);
+      stopPet();
+      dom.typeInput.disabled = true;
+
+      const stats = currentStats();
+      const finished = completedByTimer || state.duration === 0;
+      const canRecord = finished;
+      const best = getBest(state.duration, state.difficulty, state.mode);
+      let newRecord = false;
+
+      if (canRecord && stats.lpm > 0 && stats.lpm > best.lpm) {
+        localStorage.setItem(bestKey(state.duration, state.difficulty, state.mode), JSON.stringify({
+          lpm: stats.lpm,
+          elapsed: stats.elapsed,
+          hpm: stats.hpm,
+          accuracy: stats.accuracy,
+          at: new Date().toISOString()
+        }));
+        newRecord = true;
+      }
+
+      dom.resultTitle.textContent = finished ? (newRecord ? "新纪录！" : "完成") : "练习已结束";
+      dom.resultSummary.textContent = durationName(state.duration) + " · " + difficultyName(state.difficulty, state.mode) + " · 用时 " + formatTime(stats.elapsed);
+      dom.finalSpeed.textContent = stats.lpm;
+      dom.finalHanzi.textContent = stats.hpm;
+      dom.finalAccuracy.textContent = stats.accuracy;
+      dom.finalDetail.textContent = state.completedPhrases + " / " + state.maxCombo;
+      const level = speedLevel(stats.lpm, state.mode);
+      dom.levelBadge.textContent = level.name;
+      dom.levelBadge.className = "level-badge " + level.cls;
+      dom.levelRange.textContent = level.range;
+      if (newRecord) {
+        dom.resultNote.innerHTML = '<strong>恭喜刷新最佳成绩！</strong> 已记录本次速度和用时 ' + formatTime(stats.elapsed) + '。' + noteBase();
+      } else if (!canRecord) {
+        dom.resultNote.innerHTML = '本次为手动提前结束，不记录最佳成绩。' + noteBase();
+      } else {
+        dom.resultNote.innerHTML = '本次用时 ' + formatTime(stats.elapsed) + '，已保留速度和用时记录。' + noteBase();
+      }
+      updateBestLabel();
+      showPanel("result");
+    }
+
+    function setChipState(container, attr, value) {
+      container.querySelectorAll(".chip").forEach(chip => {
+        chip.classList.toggle("active", chip.dataset[attr] === String(value));
+      });
+    }
+
+    dom.modeChips.addEventListener("click", e => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      settings.mode = btn.dataset.mode;
+      setChipState(dom.modeChips, "mode", settings.mode);
+      applyMode();
+      updateBestLabel();
+    });
+
+    dom.durationChips.addEventListener("click", e => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      settings.duration = Number(btn.dataset.duration);
+      setChipState(dom.durationChips, "duration", settings.duration);
+      updateBestLabel();
+    });
+
+    dom.difficultyChips.addEventListener("click", e => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      settings.difficulty = btn.dataset.difficulty;
+      setChipState(dom.difficultyChips, "difficulty", settings.difficulty);
+      updateBestLabel();
+    });
+
+    dom.backHallBtn.addEventListener("click", () => { window.location.href = "../../index.html"; });
+
+    dom.chosenHero.addEventListener("click", () => showPanel("hero"));
+    dom.chosenHero.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        e.stopPropagation();
+        showPanel("hero");
+      }
+    });
+
+    dom.startBtn.addEventListener("click", startGame);
+    dom.againBtn.addEventListener("click", startGame);
+    dom.backBtn.addEventListener("click", () => {
+      showPanel("setup");
+      updateBestLabel();
+    });
+
+    dom.soundToggle.addEventListener("click", () => {
+      soundOn = !soundOn;
+      dom.soundToggle.textContent = "音效：" + (soundOn ? "开" : "关");
+      mechClick();
+    });
+
+    dom.helpBtn.addEventListener("click", () => dom.helpDialog.showModal());
+    dom.dialogCloseBtn.addEventListener("click", () => dom.helpDialog.close());
+
+    dom.hintBtn.addEventListener("click", () => {
+      state.hintVisible = !state.hintVisible;
+      dom.pinyinHint.classList.toggle("hidden", !state.hintVisible);
+      dom.hintBtn.textContent = hintButtonText(state.hintVisible);
+    });
+
+    dom.typeInput.addEventListener("input", handleInput);
+    dom.typeInput.addEventListener("scroll", () => {
+      dom.inputOverlay.scrollLeft = dom.typeInput.scrollLeft;
+    });
+    dom.typeInput.addEventListener("paste", e => {
+      e.preventDefault();
+      toast("请用键盘输入，不能粘贴哦");
+    });
+    dom.typeInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") e.preventDefault();
+    });
+
+    dom.skipBtn.addEventListener("click", () => {
+      if (!state.running || state.transitioning) return;
+      if (!state.timerStarted) startTimer();
+      state.combo = 0;
+      dom.typeInput.value = "";
+      state.currentNorm = "";
+      nextPhrase();
+      updateStats();
+      mechClick();
+    });
+
+    dom.quitBtn.addEventListener("click", () => endGame(false));
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Enter" && !e.repeat && !dom.setupPanel.classList.contains("hidden")) {
+        e.preventDefault();
+        startGame();
+      }
+    });
+
+    applyMode();
+    renderHeroGrid();
+    showPanel("hero");
+    updateBestLabel();
+  </script>
+</body>
+</html>

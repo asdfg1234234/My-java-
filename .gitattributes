@@ -1,0 +1,19 @@
+# 默认按文本处理，统一用 LF 存进仓库，避免 Windows 下把 .sh 的换行改坏
+* text=auto eol=lf
+
+# Windows 批处理必须用 CRLF，否则 cmd 解析异常
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Shell 脚本必须用 LF，否则 Linux / Git Bash 下报 "bad interpreter"
+*.sh text eol=lf
+
+# 二进制文件不做换行转换
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.jar binary
+*.rar binary
+*.zip binary

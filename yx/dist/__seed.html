@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8" /><title>seed</title></head>
+<body>
+<script>
+  localStorage.setItem("game_token", "demo-token");
+  localStorage.setItem("game_user", JSON.stringify({ id: 1, username: "demo", nickname: "演示玩家", level: 12 }));
+  var target = decodeURIComponent((location.hash || "#/home").slice(1));
+  location.replace(target);
+</script>
+</body>
+</html>

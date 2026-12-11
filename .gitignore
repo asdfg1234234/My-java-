@@ -1,0 +1,42 @@
+# ==================== 依赖 ====================
+node_modules/
+
+# ==================== Java / Maven 构建产物 ====================
+target/
+build/
+out/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# ==================== 日志 ====================
+log/
+logs/
+*.log
+
+# ==================== 前端构建缓存 ====================
+.vite/
+.cache/
+vite.config.js.timestamp-*
+
+# ==================== IDE / 编辑器 ====================
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+.sts4-cache
+
+# ==================== 压缩包 ====================
+*.rar
+*.zip
+*.7z
+
+# ==================== 系统文件 ====================
+.DS_Store
+Thumbs.db
+desktop.ini
